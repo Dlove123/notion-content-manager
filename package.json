@@ -1,0 +1,24 @@
+{
+  "name": "notion-content-manager",
+  "version": "1.0.0",
+  "description": "Sync AI summaries to Notion automatically",
+  "scripts": {
+    "dev": "npm run dev:extension",
+    "dev:extension": "mkdir -p dist && cp -r extension/* dist/",
+    "build": "npm run build:extension && npm run build:worker",
+    "build:extension": "mkdir -p dist && cp -r extension/* dist/",
+    "deploy:worker": "cd worker && wrangler deploy",
+    "test": "echo \"Tests not implemented\""
+  },
+  "keywords": [
+    "notion",
+    "ai-summarizer",
+    "knowledge-base",
+    "productivity"
+  ],
+  "author": "Dlove123",
+  "license": "MIT",
+  "devDependencies": {
+    "wrangler": "^3.0.0"
+  }
+}

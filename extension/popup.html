@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Notion同步设置</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      width: 360px;
+      font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+      background: #fff;
+      color: #333;
+    }
+    .header {
+      background: #000;
+      color: #fff;
+      padding: 20px;
+      text-align: center;
+    }
+    .header h1 { font-size: 18px; margin-bottom: 5px; }
+    .header p { font-size: 12px; opacity: 0.8; }
+    .content { padding: 20px; }
+    .status {
+      padding: 12px;
+      border-radius: 8px;
+      margin-bottom: 20px;
+      text-align: center;
+      font-size: 13px;
+    }
+    .status.connected { background: #d4edda; color: #155724; }
+    .status.disconnected { background: #f8d7da; color: #721c24; }
+    .form-group { margin-bottom: 15px; }
+    .form-group label {
+      display: block;
+      font-weight: 500;
+      margin-bottom: 6px;
+      font-size: 13px;
+    }
+    .form-group input, .form-group select {
+      width: 100%;
+      padding: 10px;
+      border: 1px solid #ddd;
+      border-radius: 6px;
+      font-size: 13px;
+    }
+    .btn {
+      width: 100%;
+      padding: 12px;
+      background: #000;
+      color: #fff;
+      border: none;
+      border-radius: 6px;
+      font-size: 14px;
+      cursor: pointer;
+      margin-bottom: 10px;
+    }
+    .btn:hover { background: #333; }
+    .btn:disabled { background: #ccc; cursor: not-allowed; }
+    .btn-outline {
+      background: #fff;
+      color: #000;
+      border: 1px solid #ddd;
+    }
+    .btn-outline:hover { background: #f5f5f5; }
+    .help {
+      margin-top: 15px;
+      padding: 12px;
+      background: #f5f5f5;
+      border-radius: 6px;
+      font-size: 12px;
+    }
+    .help a { color: #0066cc; text-decoration: none; }
+    .help a:hover { text-decoration: underline; }
+    .history {
+      margin-top: 20px;
+      border-top: 1px solid #eee;
+      padding-top: 15px;
+    }
+    .history h3 { font-size: 14px; margin-bottom: 10px; }
+    .history-item {
+      padding: 10px;
+      background: #f9f9f9;
+      border-radius: 6px;
+      margin-bottom: 8px;
+      font-size: 12px;
+    }
+    .history-item a { color: #0066cc; text-decoration: none; }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <h1>📝 Notion同步助手</h1>
+    <p>一键同步AI摘要到Notion知识库</p>
+  </div>
+  
+  <div class="content">
+    <div class="status disconnected" id="status">
+      ⚠️ 未连接Notion
+    </div>
+    
+    <div class="form-group">
+      <label for="notionToken">Notion Integration Token</label>
+      <input type="password" id="notionToken" placeholder="输入Integration Token">
+    </div>
+    
+    <div class="form-group">
+      <label for="notionDatabaseId">数据库ID</label>
+      <input type="text" id="notionDatabaseId" placeholder="输入数据库ID">
+    </div>
+    
+    <button class="btn" id="saveBtn">保存配置</button>
+    <button class="btn btn-outline" id="testBtn">测试连接</button>
+    
+    <div class="help">
+      <strong>📋 获取步骤：</strong>
+      <ol style="margin-left: 20px; margin-top: 8px;">
+        <li>访问 <a href="https://www.notion.so/my-integrations" target="_blank">Notion Integrations</a></li>
+        <li>点击 "+ New integration"</li>
+        <li>选择工作空间，填写名称</li>
+        <li>复制 "Internal Integration Token"</li>
+        <li>在Notion中分享数据库给该Integration</li>
+        <li>复制数据库ID（URL中最后一部分）</li>
+      </ol>
+    </div>
+    
+    <div class="history" id="historySection" style="display: none;">
+      <h3>📜 同步历史</h3>
+      <div id="historyList"></div>
+    </div>
+  </div>
+  
+  <script src="popup.js"></script>
+</body>
+</html>
